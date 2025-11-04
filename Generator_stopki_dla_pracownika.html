@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Generator stopki Belmonte</title>
+<style>
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #eef2f5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1100px;
+  width: 100%;
+  padding: 60px 40px;
+  position: relative;
+  box-sizing: border-box;
+}
+#topRightLogo {
+ position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 120px; 
+  height: auto;
+  z-index: 150;
+  background: #ffffff; 
+  padding: 10px; 
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15); 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  object-fit: contain;
+}
+#leftColumn {
+  flex: 1 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+#rightColumn {
+  flex: 1 1 340px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 25px 30px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+  align-self: flex-start;
+}
+h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin: 0 0 10px 0;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+}
+h3 {
+  color: #2c3e50;
+  margin-top: 0;
+  font-size: 20px;
+  text-align: center;
+}
+form {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 25px 30px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+}
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #34495e;
+}
+input[type=text], input[type=email], input[type=tel] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+input:focus {
+  border-color: #2980b9;
+  box-shadow: 0 0 4px rgba(41,128,185,0.4);
+  outline: none;
+}
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 13px;
+  background: linear-gradient(135deg, #2980b9, #3498db);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+button:hover {
+  background: linear-gradient(135deg, #2471a3, #2980b9);
+}
+#signaturePreview {
+  display: none;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  padding: 20px;
+}
+.signature {
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+table {
+  width: 100%;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.4;
+}
+a {
+  color: #1155cc;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+#rightColumn ol {
+  margin: 0;
+  padding-left: 20px;
+  color: #34495e;
+  font-size: 15px;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<img src="com.jpg" alt="Logo firmy" id="topRightLogo">
+<div class="container">
+  <div id="leftColumn">
+    <h2>Generator stopki mailowej Belmonte</h2>
+    <form id="signatureForm">
+      <label for="name">Imię i nazwisko:</label>
+      <input type="text" id="name" placeholder="Jan Kowalski" required>
+      <label for="position">Stanowisko:</label>
+      <input type="text" id="position" placeholder="Manager" required>
+      <label for="phone">Numer telefonu:</label>
+      <input type="tel" id="phone" placeholder="+48 123 456 789" required>
+      <label for="email">Adres e-mail:</label>
+      <input type="email" id="email" placeholder="jan.kowalski@belmonte.pl" required>
+      <button type="submit">Generuj stopkę</button>
+    </form>
+    <div id="signaturePreview" class="signature">
+      <table cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td valign="middle" style="padding-right:15px; width:120px;">
+            <img src="thumbnail_image001.png" alt="Belmonte logo" width="120" height="120" style="display:block; border-radius: 10px;">
+          </td>
+          <td valign="middle" style="color:#000;">
+            <strong style="font-size:16px; color:#000;" id="sigName">Imię Nazwisko</strong><br>
+            <span style="color:#555;" id="sigPosition">Stanowisko</span><br><br>
+            <span style="color:#000;" id="sigPhone">+48 000 000 000</span><br>
+            <a href="mailto:" id="sigEmail">email@domena.pl</a><br><br>
+            <span style="font-size:12px; color:#333;">
+              Belmonte Hotel*****<br>
+              ul. Piękna 23 | 33-380 Krynica-Zdrój
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding-top:15px;">
+            <img src="thumbnail_image002.jpg" alt="Wiosna w Belmonte" width="600" style="display:block; border:none; border-radius: 10px;">
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding-top:10px; font-size:11px; color:#555;">
+            BELMONTE HOTEL SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ SPÓŁKA KOMANDYTOWO-AKCYJNA<br>
+            ul. Puławska 2; 02-566 Warszawa; NIP 5272472951
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding-top:10px;">
+            <table cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+              <tr>
+                <td valign="middle" style="padding-right:10px;">
+                  <img src="thumbnail_image003.png" alt="Facebook" width="24" height="24" style="display:inline-block; margin-right:5px; cursor:pointer;">
+                  <img src="thumbnail_image004.png" alt="Instagram" width="24" height="24" style="display:inline-block; margin-right:5px; cursor:pointer;">
+                  <img src="thumbnail_image005.png" alt="LinkedIn" width="24" height="24" style="display:inline-block; margin-right:5px; cursor:pointer;">
+                  <img src="thumbnail_image006.png" alt="WWW" width="24" height="24" style="display:inline-block; cursor:pointer;">
+                </td>
+                <td valign="middle" align="right">
+                  <img src="thumbnail_image007.png" alt="Aura" height="38" style="display:inline-block; margin-right:10px;">
+                  <img src="thumbnail_image008.png" alt="Moon" height="38" style="display:inline-block;">
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <div id="rightColumn">
+    <h3>Jak korzystać z generatora?</h3>
+    <ol>
+      <li>Wypełnij formularz po lewej stronie, podając swoje dane: imię, stanowisko, numer telefonu i e-mail.</li>
+      <li>Kliknij przycisk „Generuj stopkę”.</li>
+      <li>Po pojawieniu się podpisu zaznacz go kursorem myszy (kliknij i przeciągnij).</li>
+      <li>Skopiuj podpis (Ctrl+C lub PPM → Kopiuj).</li>
+      <li>Otwórz Outlooka, przejdź do ustawień podpisów i wklej (Ctrl+V) skopiowaną stopkę.</li>
+    </ol>
+  </div>
+</div>
+<script>
+document.getElementById('signatureForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const position = document.getElementById('position').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+  document.getElementById('sigName').textContent = name;
+  document.getElementById('sigPosition').textContent = position;
+  document.getElementById('sigPhone').textContent = phone;
+  document.getElementById('sigEmail').textContent = email;
+  document.getElementById('sigEmail').href = 'mailto:' + email;
+  document.getElementById('signaturePreview').style.display = 'block';
+  document.getElementById('signaturePreview').scrollIntoView({behavior: 'smooth'});
+});
+</script>
+</body>
+</html>
